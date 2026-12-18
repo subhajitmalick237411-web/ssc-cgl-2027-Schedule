@@ -1,0 +1,25 @@
+{
+  "name": "SSC CGL 2027 Master Study Tracker",
+  "short_name": "SSC 2027",
+  "description": "Complete 893-class day-by-day study tracker with Spoken English, M.A. English & Sunday mocks.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B1F3A",
+  "theme_color": "#0B1F3A",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0B1F3A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SSC CGL 2027 Master Study Tracker</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --navy: #0B1F3A;
+      --royal: #1B4F9C;
+      --gold: #C9A227;
+      --gold-light: #F7F1DC;
+      --cream: #FAF7F0;
+      --white: #FFFFFF;
+      --bg: #F3F5F9;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --success: #15803D;
+      --danger: #B91C1C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 76px; }
+    header {
+      background: var(--navy); color: var(--white);
+      padding: 14px 16px; position: sticky; top: 0; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 2px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.18);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+    .brand h1 { font-size: 15px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { font-size: 11px; color: var(--gold-light); opacity: 0.9; }
+    #installBtn {
+      background: var(--gold); color: var(--navy); border: none; border-radius: 8px;
+      padding: 7px 11px; font-size: 12px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .container { max-width: 780px; margin: 0 auto; padding: 12px; }
+    .teach-bar {
+      background: var(--white); border: 1px solid var(--border); border-left: 4px solid var(--royal);
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 12px; color: var(--navy);
+    }
+    .chip { background: var(--cream); border: 1px solid var(--border); padding: 3px 8px; border-radius: 99px; font-weight: 600; font-size: 11px; }
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy) 0%, #14335E 100%);
+      color: var(--white); border-radius: 14px; padding: 16px; margin-bottom: 12px;
+      border: 1px solid var(--gold);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .hero-label { font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .hero-num { font-size: 28px; font-weight: 800; margin-top: 4px; }
+    .hero-num span { font-size: 14px; font-weight: 500; opacity: 0.85; }
+    .pct-pill { background: rgba(201,162,39,0.2); border: 1px solid var(--gold); color: var(--gold-light); padding: 4px 10px; border-radius: 99px; font-weight: 700; font-size: 13px; }
+    .bar-bg { background: rgba(255,255,255,0.18); height: 10px; border-radius: 99px; overflow: hidden; margin-top: 12px; }
+    .bar-fill { background: var(--gold); height: 100%; width: 0%; transition: width 0.25s ease; }
+    .mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; text-align: center; }
+    .mini-stats div { background: rgba(255,255,255,0.08); border-radius: 8px; padding: 7px 4px; }
+    .mini-stats strong { display: block; font-size: 14px; color: var(--gold-light); }
+    .mini-stats small { font-size: 10px; opacity: 0.8; }
+
+    .card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 13px; margin-bottom: 10px;
+    }
+    .sub-row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .sub-bar { background: #E9EEF5; height: 8px; border-radius: 99px; overflow: hidden; }
+    .sub-bar > div { background: var(--royal); height: 100%; width: 0%; transition: width 0.25s; }
+    .sub-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .btn {
+      padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--cream); color: var(--navy); font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .btn-primary { background: var(--royal); color: var(--white); border-color: var(--royal); }
+    .btn-danger { background: #FEF2F2; color: var(--danger); border-color: #FECACA; }
+
+    .controls { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .controls select, .controls input {
+      flex: 1; min-width: 140px; padding: 9px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--white); font-size: 13px; color: var(--text);
+    }
+    .day-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      margin-bottom: 10px; overflow: hidden;
+    }
+    .day-card.sunday { background: #FFFBF0; border-color: #E7D28A; }
+    .day-head {
+      padding: 9px 12px; background: #F8FAFC; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .day-card.sunday .day-head { background: var(--gold-light); }
+    .day-title { font-size: 13px; font-weight: 800; color: var(--navy); }
+    .day-badge { font-size: 11px; font-weight: 700; color: var(--royal); background: #EBF2FC; padding: 2px 8px; border-radius: 99px; }
+    .day-card.sunday .day-badge { color: #8A6500; background: #F3E2AE; }
+    .task {
+      display: flex; align-items: center; gap: 10px; padding: 8px 12px;
+      border-bottom: 1px solid #F1F5F9; cursor: pointer;
+    }
+    .task input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--royal); flex-shrink: 0; }
+    .task-text { font-size: 13px; color: var(--text); flex: 1; }
+    .task-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .task.done .task-text { text-decoration: line-through; color: var(--muted); }
+    .notes-wrap { padding: 8px 12px 10px; }
+    .notes-wrap input {
+      width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 12px; background: #FAFBFD;
+    }
+
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: 62px;
+      background: var(--white); border-top: 1px solid var(--border);
+      display: flex; z-index: 60; box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    nav.bottom-nav button {
+      flex: 1; border: none; background: transparent; color: var(--muted);
+      font-size: 12px; font-weight: 700; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 2px; cursor: pointer;
+    }
+    nav.bottom-nav button.active { color: var(--navy); border-top: 3px solid var(--gold); }
+    .hidden { display: none !important; }
+    @media print {
+      header, nav.bottom-nav, .controls, .tools-grid, #installBtn { display: none !important; }
+      body { padding-bottom: 0; background: #fff; }
+      .day-card { break-inside: avoid; border: 1px solid #000; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="dot"></div>
+      <div>
+        <h1>SSC CGL 2027 Tracker</h1>
+        <p>Subhajit Malick • Vanivikas Academy</p>
+      </div>
+    </div>
+    <button id="installBtn" onclick="triggerInstall()">Install App</button>
+  </header>
+
+  <div class="container">
+    <div class="teach-bar">
+      <strong>Vanivikas Academy (Mon–Sun):</strong>
+      <div>
+        <span class="chip">6:00 – 8:30 AM</span>
+        <span class="chip">4:00 – 7:30 PM</span>
+      </div>
+    </div>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboardView">
+      <div class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-label">Overall Syllabus Progress</div>
+            <div class="hero-num"><span id="doneCount" style="font-size:28px;font-weight:800;opacity:1;">0</span> <span>/ 893 classes</span></div>
+          </div>
+          <div class="pct-pill" id="overallPct">0%</div>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" id="overallBar"></div></div>
+        <div class="mini-stats">
+          <div><strong id="sunDone">0 / 50</strong><small>Sundays Revised</small></div>
+          <div><strong id="hrsLeft">1,191 h</strong><small>Left @ 1.5x</small></div>
+          <div><strong>01 Dec 27</strong><small>Finish Date</small></div>
+        </div>
+      </div>
+
+      <div id="subjectCards"></div>
+
+      <div class="card">
+        <div class="sub-row"><span>BACKUP &amp; PRINT TOOLS</span></div>
+        <div class="tools-grid">
+          <button class="btn" onclick="exportData()">Export JSON</button>
+          <button class="btn" onclick="document.getElementById('importFile').click()">Import JSON</button>
+          <button class="btn btn-primary" onclick="window.print()">Print / Xerox</button>
+          <button class="btn btn-danger" onclick="resetAll()">Reset Data</button>
+        </div>
+        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(event)" />
+      </div>
+    </section>
+
+    <!-- DAILY TRACKER VIEW -->
+    <section id="trackerView" class="hidden">
+      <div class="controls">
+        <select id="monthFilter" onchange="renderTracker()"></select>
+        <input type="text" id="searchInput" placeholder="Search topic (e.g. Polity, Math 50)..." oninput="renderTracker()" />
+      </div>
+      <div id="trackerList"></div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button id="navDash" class="active" onclick="switchTab('dash')">🏠<span>Dashboard</span></button>
+    <button id="navTrack" onclick="switchTab('track')">📅<span>Daily Tracker</span></button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'ssc_cgl_2027_tracker_v1';
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"checks":{},"notes":{}}');
+
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    function buildQueue(items) {
+      const q = [];
+      for (const [name, count] of items) {
+        for (let i = 1; i <= count; i++) q.push({ label: `${name} ${i}`, subject: name === 'Vocabulary' || name === 'Grammar' || name === 'Comprehension' ? 'English' : 'GS' });
+      }
+      return q;
+    }
+
+    function generateSchedule() {
+      const gsQ = buildQueue([
+        ['Polity', 34], ['Modern History', 22], ['Ancient & Medieval History', 20],
+        ['Geography', 30], ['Economics', 18], ['Biology', 20],
+        ['Physics', 14], ['Chemistry', 14], ['Static GK', 13], ['Current Affairs', 8]
+      ]);
+      const engQ = buildQueue([['Vocabulary', 67], ['Grammar', 90], ['Comprehension', 50]]);
+      const reasQ = Array.from({ length: 200 }, (_, i) => ({ label: `Reasoning ${i + 1}`, subject: 'Reasoning' }));
+      const mathQ = Array.from({ length: 293 }, (_, i) => ({ label: `Math ${i + 1}`, subject: 'Math' }));
+
+      const days = [];
+      let d = new Date(2026, 11, 19); // Dec 19, 2026
+      let studyDay = 0;
+      const wdNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const moNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const fullMo = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+      while (gsQ.length || engQ.length || reasQ.length || mathQ.length) {
+        const iso = d.toISOString().slice(0, 10);
+        const wd = d.getDay();
+        const dateStr = `${String(d.getDate()).padStart(2, '0')} ${moNames[d.getMonth()]} ${d.getFullYear()}`;
+        const monthKey = `${fullMo[d.getMonth()]} ${d.getFullYear()}`;
+
+        if (wd === 0) {
+          days.push({
+            id: iso, dateStr, wd: 'Sun', badge: 'REV', monthKey, isSun: true,
+            tasks: [
+              { key: `${iso}_s1`, label: 'All-Weekly Revision', time: '9:00–10:20 AM', subject: 'SUN' },
+              { key: `${iso}_s2`, label: 'Mock Test & Analysis', time: '10:30–11:50 AM', subject: 'SUN' },
+              { key: `${iso}_s3`, label: 'Pending Classes / Backlog', time: '12:00–1:20 PM', subject: 'SUN' },
+              { key: `${iso}_sp`, label: 'Spoken English (1h 15m)', time: '2:15–3:30 PM', subject: 'EXTRA' },
+              { key: `${iso}_ma`, label: 'M.A. English / Comm. Rev.', time: '8:30–9:30 PM', subject: 'EXTRA' }
+            ]
+          });
+        } else {
+          studyDay++;
+          const s1 = mathQ.shift() || gsQ.shift() || reasQ.shift() || engQ.shift() || { label: 'Final Revision', subject: 'EXTRA' };
+          const s2 = engQ.shift() || reasQ.shift() || gsQ.shift() || mathQ.shift() || { label: 'Final Revision', subject: 'EXTRA' };
+          let s3;
+          if (gsQ.length && reasQ.length) {
+            s3 = (wd === 1 || wd === 3 || wd === 5) ? gsQ.shift() : reasQ.shift();
+          } else {
+            s3 = gsQ.shift() || reasQ.shift() || mathQ.shift() || engQ.shift() || { label: 'Final Revision', subject: 'EXTRA' };
+          }
+          days.push({
+            id: iso, dateStr, wd: wdNames[wd], badge: `D${studyDay}`, monthKey, isSun: false,
+            tasks: [
+              { key: `${iso}_s1`, label: s1.label, time: '9:00–10:20 AM', subject: s1.subject },
+              { key: `${iso}_s2`, label: s2.label, time: '10:30–11:50 AM', subject: s2.subject },
+              { key: `${iso}_s3`, label: s3.label, time: '12:00–1:20 PM', subject: s3.subject },
+              { key: `${iso}_sp`, label: 'Spoken English (1h 15m)', time: '2:15–3:30 PM', subject: 'EXTRA' },
+              { key: `${iso}_ma`, label: 'M.A. English Literature', time: '8:30–9:30 PM', subject: 'EXTRA' }
+            ]
+          });
+        }
+        d.setDate(d.getDate() + 1);
+      }
+      return days;
+    }
+
+    const schedule = generateSchedule();
+
+    function populateMonths() {
+      const sel = document.getElementById('monthFilter');
+      const months = [...new Set(schedule.map(x => x.monthKey))];
+      sel.innerHTML = months.map(m => `<option value="${m}">${m}</option>`).join('');
+    }
+
+    function updateDashboard() {
+      const totals = { Math: 293, English: 207, Reasoning: 200, GS: 193 };
+      const done = { Math: 0, English: 0, Reasoning: 0, GS: 0 };
+      let sunDone = 0;
+
+      for (const day of schedule) {
+        if (day.isSun && state.checks[`${day.id}_s1`] && state.checks[`${day.id}_s2`]) sunDone++;
+        for (const t of day.tasks) {
+          if (done[t.subject] !== undefined && state.checks[t.key]) done[t.subject]++;
+        }
+      }
+      const totalDone = done.Math + done.English + done.Reasoning + done.GS;
+      const pct = Math.round((totalDone / 893) * 100);
+      document.getElementById('doneCount').textContent = totalDone;
+      document.getElementById('overallPct').textContent = pct + '%';
+      document.getElementById('overallBar').style.width = pct + '%';
+      document.getElementById('sunDone').textContent = `${sunDone} / 50`;
+      const hrsLeft = Math.round(((893 - totalDone) * 80) / 60);
+      document.getElementById('hrsLeft').textContent = `${hrsLeft.toLocaleString()} h`;
+
+      const labels = [
+        ['Math', 'Mathematics'],
+        ['English', 'English Language'],
+        ['Reasoning', 'Reasoning'],
+        ['GS', 'General Studies']
+      ];
+      document.getElementById('subjectCards').innerHTML = labels.map(([k, title]) => {
+        const p = Math.round((done[k] / totals[k]) * 100);
+        return `
+          <div class="card">
+            <div class="sub-row"><span>${title}</span><span style="color:var(--royal)">${p}%</span></div>
+            <div class="sub-bar"><div style="width:${p}%"></div></div>
+            <div class="sub-meta"><span>${done[k]} / ${totals[k]} done</span><span>${totals[k] - done[k]} left</span></div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderTracker() {
+      const m = document.getElementById('monthFilter').value;
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = schedule.filter(day => {
+        if (q) return day.dateStr.toLowerCase().includes(q) || day.tasks.some(t => t.label.toLowerCase().includes(q));
+        return day.monthKey === m;
+      });
+      document.getElementById('trackerList').innerHTML = filtered.map(day => {
+        const note = (state.notes[day.id] || '').replace(/"/g, '&quot;');
+        return `
+          <div class="day-card ${day.isSun ? 'sunday' : ''}">
+            <div class="day-head">
+              <div class="day-title">${day.dateStr} (${day.wd})</div>
+              <div class="day-badge">${day.badge}</div>
+            </div>
+            ${day.tasks.map(t => {
+              const checked = !!state.checks[t.key];
+              return `
+                <label class="task ${checked ? 'done' : ''}">
+                  <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleTask('${t.key}', this)" />
+                  <span class="task-text">${t.label}</span>
+                  <span class="task-time">${t.time}</span>
+                </label>`;
+            }).join('')}
+            <div class="notes-wrap">
+              <input type="text" placeholder="Notes / Mock score / Doubts..." value="${note}" oninput="saveNote('${day.id}', this.value)" />
+            </div>
+          </div>`;
+      }).join('') || '<div class="card" style="text-align:center;color:var(--muted);">No matching classes found.</div>';
+    }
+
+    function toggleTask(key, el) {
+      state.checks[key] = el.checked;
+      saveState();
+      el.closest('.task').classList.toggle('done', el.checked);
+      updateDashboard();
+    }
+
+    function saveNote(dayId, val) {
+      state.notes[dayId] = val;
+      saveState();
+    }
+
+    function switchTab(tab) {
+      document.getElementById('dashboardView').classList.toggle('hidden', tab !== 'dash');
+      document.getElementById('trackerView').classList.toggle('hidden', tab !== 'track');
+      document.getElementById('navDash').classList.toggle('active', tab === 'dash');
+      document.getElementById('navTrack').classList.toggle('active', tab === 'track');
+      if (tab === 'track') renderTracker();
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `ssc-cgl-2027-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = JSON.parse(reader.result);
+          saveState();
+          updateDashboard();
+          renderTracker();
+          alert('Backup restored successfully!');
+        } catch {
+          alert('Invalid JSON backup file.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAll() {
+      if (confirm('Reset all ticked checkboxes and notes?')) {
+        state = { checks: {}, notes: {} };
+        saveState();
+        updateDashboard();
+        renderTracker();
+      }
+    }
+
+    // PWA Install Prompt
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert('To install this app on Android/PC:
+1. Open the hosted HTTPS link (Netlify Drop or GitHub Pages) in Chrome.
+2. Tap the 3-dot menu → "Install app" or "Add to Home screen".');
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    populateMonths();
+    updateDashboard();
+  </script>
+</body>
+</html>
